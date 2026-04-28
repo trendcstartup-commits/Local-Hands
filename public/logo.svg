@@ -1,0 +1,35 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="goldGradient" cx="100" cy="100" r="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EED596"/>
+      <stop offset="0.5" stop-color="#C8A96A"/>
+      <stop offset="0.8" stop-color="#91733A"/>
+      <stop offset="1" stop-color="#5E4B26"/>
+    </radialGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  
+  <circle cx="100" cy="100" r="95" fill="#1A1A1A" stroke="url(#goldGradient)" stroke-width="4"/>
+  <circle cx="100" cy="100" r="88" stroke="url(#goldGradient)" stroke-width="1" stroke-dasharray="2 4"/>
+  
+  <!-- Handshake Icon Simplified -->
+  <g filter="url(#shadow)" stroke="url(#goldGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 100C70 105 85 115 100 115C115 115 130 105 130 100"/>
+    <path d="M70 110C70 115 85 125 100 125C115 125 130 115 130 110"/>
+    <path d="M85 85C85 85 90 80 100 80C110 80 115 85 115 85"/>
+  </g>
+
+  <!-- Tools -->
+  <g stroke="url(#goldGradient)" stroke-width="2" stroke-linecap="round">
+    <path d="M50 75L75 50M55 70L80 45" /> <!-- Wrench start -->
+    <path d="M150 75L125 50M145 70L120 45" /> <!-- Hammer start -->
+  </g>
+
+  <text x="50%" y="155" text-anchor="middle" fill="#C8A96A" font-family="serif" font-size="24" font-weight="900" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5)">LOCAL HANDS</text>
+  <text x="50%" y="178" text-anchor="middle" fill="#91733A" font-family="sans-serif" font-size="7" font-weight="bold" letter-spacing="2">TRUST • SERVICE • COMMUNITY</text>
+  
+  <path d="M90 35L100 25L110 35" stroke="#C8A96A" stroke-width="1.5" />
+</svg>
+

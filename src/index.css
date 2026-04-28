@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-primary-charcoal: #0F1115;
+  --color-luxury-bg: #FDFCFB;
+  --color-gold: #C8A96A;
+  --color-gold-muted: #D9C398;
+  --color-neutral-grey: #666666;
+  --color-divider: #EAEAEA;
+
+  /* Spacing Scale */
+  --spacing-tiny: 4px;
+  --spacing-small: 8px;
+  --spacing-tight: 12px;
+  --spacing-default: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-luxury-bg text-primary-charcoal antialiased overflow-x-hidden;
+  }
+  
+  h1 { @apply font-serif text-[28px] leading-[1.1] tracking-tight font-medium; }
+  h2 { @apply font-serif text-[22px] leading-tight tracking-tight font-medium; }
+  h3 { @apply font-serif text-[18px] leading-tight font-medium; }
+  h4 { @apply font-sans text-[16px] font-bold tracking-tight; }
+  
+  p, div { @apply text-[14px] leading-relaxed; }
+  span { @apply text-[12px]; }
+}
+
+.mobile-frame {
+  @apply mx-auto bg-luxury-bg min-h-screen shadow-2xl relative flex flex-col border-x border-divider;
+  width: 100%;
+  max-width: 360px;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.luxury-card {
+  @apply bg-white border border-divider rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.03)];
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.luxury-card:hover {
+  @apply shadow-[0_12px_40px_rgba(0,0,0,0.06)] border-gold/20 -translate-y-1;
+}
+
+.touch-target {
+  @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+}
+
+.btn-primary {
+  @apply h-[56px] bg-primary-charcoal text-white rounded-[18px] font-bold text-[13px] uppercase tracking-[0.25em] px-8 flex items-center justify-center transition-all duration-300;
+}
+
+.btn-primary:active {
+  @apply scale-[0.97] bg-gold;
+}
+
+.btn-secondary {
+  @apply h-[54px] border-2 border-gold text-gold rounded-[18px] font-bold text-[13px] uppercase tracking-[0.25em] px-8 flex items-center justify-center transition-all duration-300 bg-white/50 backdrop-blur-md;
+}
+
+.btn-secondary:active {
+  @apply scale-[0.97] bg-gold text-white;
+}
+
+.gold-badge {
+  @apply bg-gold/5 border border-gold/30 text-gold text-[10px] font-black uppercase tracking-[0.25em] px-3 py-1 rounded-full;
+}
+
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #C8A96A;
+    border-radius: 10px;
+  }
+
+  ::selection {
+    background: #C8A96A;
+    color: #0F1115;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Dark Mode Support */
+.dark body {
+  @apply bg-[#0A0B0D] text-white;
+}
+
+.dark .mobile-frame {
+  @apply bg-[#0F1115] border-[#1F2228];
+}
+
+.dark .luxury-card {
+  @apply bg-[#16191E] border-[#1F2228] text-white shadow-none;
+}
+
+.dark .bg-white {
+  @apply bg-[#16191E];
+}
+
+.dark .bg-[#F7F7F7], .dark .bg-[#F8F9FA], .dark .bg-slate-50 {
+  @apply bg-[#1C1F26];
+}
+
+.dark .text-primary-charcoal {
+  @apply text-white;
+}
+
+.dark .border-divider {
+  @apply border-[#1F2228];
+}
+
+.dark .text-neutral-grey {
+  @apply text-[#888888];
+}
